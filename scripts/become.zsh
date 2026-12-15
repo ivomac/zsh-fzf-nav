@@ -1,3 +1,8 @@
 #!/usr/bin/env zsh
 
-printf "%s\n%s" $1 $2 > "$3"
+line=''
+if [[ "$2" =~ ^[0-9]+$ ]]; then
+  line="$2"
+fi
+
+printf "%s\n%s" "$1" "$line" > "$3"

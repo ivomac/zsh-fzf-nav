@@ -1,14 +1,10 @@
 #!/usr/bin/env zsh
 
+source "${0:A:h}/target.zsh"
+
 open="$1"
-target="${2:A}"
+_fzf-nav_resolve_target "$2"
 shift 2
 
-if [[ -d "$target" ]]; then
-  cwd="$target"
-else
-  cwd="${target:h}"
-fi
-
 exec zsh -ic 'builtin cd -- "$1" || exit; shift; exec "$@"' zsh \
-  "$cwd" "$open" "$target" "$@"
+  "$_FZF_NAV_CWD" "$open" "$_FZF_NAV_TARGET" "$@"

@@ -9,12 +9,11 @@ if [[ -L "$file" ]]; then
   flags+="--links"
 fi
 
-ftype=$(file -b --mime "$file")
-
 if [[ -d "$file" ]]; then
   eza -Al --color=always $flags "$file"
 elif [[ -f "$file" ]]; then
-  if [[ "$ftype" == text/* ]]; then
+  encoding=$(file -L -b --mime-encoding "$file")
+  if [[ "$encoding" != binary ]]; then
     if [[ $line =~ ^[0-9]+$ ]]; then
       start=$(($line - 10))
       if [[ $start -le 0 ]]; then

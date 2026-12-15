@@ -1,8 +1,6 @@
 #!/usr/bin/env zsh
 
 term="$1"
-runner="$2"
-open="$3"
-file="$4"
+shift
 
-"$term" -e "$runner" "$open" "$file" "$5" &>/dev/null & disown
+"$term" -e "$@" &>/dev/null & disown
